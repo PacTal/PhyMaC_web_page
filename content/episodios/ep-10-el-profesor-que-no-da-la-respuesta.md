@@ -6,7 +6,7 @@ numero: 10
 temporada: 1
 fecha: 2026-11-26T18:42:00.000-05:00
 estado: publicado
-youtube_id: https://www.youtube.com/watch?v=h95Gr2uJTEY&feature=youtu.be
+youtube_id: https://youtu.be/0mk7z7Wl3Xg
 invitado: Rafael García Cañedo
 miniatura: /imagenes/blog/miniatura_a_rafael.png
 resumen: >
