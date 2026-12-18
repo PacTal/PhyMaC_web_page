@@ -1,21 +1,65 @@
+# ------------------------------------------------------------------
+# DECAP CMS · Panel de publicación de PhyMaC (/admin/)
+# ------------------------------------------------------------------
+# Flujo de borradores (publish_mode: editorial_workflow):
+#   1. "Guardar" crea un BORRADOR: una rama y un pull request en GitHub.
+#      El sitio en vivo no cambia.
+#   2. Netlify construye una vista previa de esa rama ("Deploy Preview").
+#      En el CMS aparece el botón "Ver vista previa" cuando está lista.
+#   3. "Listo" marca el borrador como revisado.
+#   4. "Publicar ahora" lo une a main y Netlify publica el sitio.
+# Para volver a publicar directo (sin borradores), borra la línea
+# publish_mode de abajo.
+#
+# Probar el CMS en tu computador sin tocar GitHub (local_backend):
+#   npx decap-server        # en una terminal, dentro del proyecto
+#   python3 -m http.server 8000   # en otra
+#   abre http://localhost:8000/admin/
+# Los cambios se guardan en los archivos locales. En el sitio publicado
+# local_backend no hace nada.
+# ------------------------------------------------------------------
 backend:
   name: git-gateway
   repo: PacTal/PhyMaC_web_page
   branch: main
+
+publish_mode: editorial_workflow
+local_backend: true
+
+locale: es
+site_url: https://phymac.com
+display_url: https://phymac.com
+logo_url: /imagenes/logo.svg
+
+# Nombres de archivo y URL sin tildes, emojis ni signos (¿ ¡).
+slug:
+  encoding: ascii
+  clean_accents: true
+  sanitize_replacement: "-"
 
 media_folder: imagenes/blog
 public_folder: /imagenes/blog
 
 collections:
   - name: blog
-    label: Artículos del Blog
+    label: Artículos del blog
+    label_singular: Artículo
+    description: "Crónicas de talleres, reflexiones de método y materiales. Cada artículo se publica en phymac.com/articulos/… y aparece en el blog y en la portada."
     folder: content/blog
     create: true
     slug: "{{year}}-{{month}}-{{day}}-{{slug}}"
+    preview_path: "articulos/{{filename}}/"
+    summary: "{{title}} · {{category}} · {{year}}-{{month}}-{{day}}"
+    sortable_fields: [date, title, category]
+    view_filters:
+      - { label: Educación STEM, field: category, pattern: "Educación STEM" }
+      - { label: Metodología, field: category, pattern: Metodología }
+      - { label: Proyectos, field: category, pattern: Proyectos }
+      - { label: Docentes, field: category, pattern: Docentes }
     fields:
-      - { label: Título, name: title, widget: string }
+      - { label: Título, name: title, widget: string, hint: "Corto y concreto. También forma la dirección web del artículo." }
       - { label: Subtítulo, name: subtitle, widget: string, required: false }
-      - { label: Autor, name: author, widget: string }
+      - { label: Autor, name: author, widget: string, default: Equipo PhyMaC }
       - { label: Fecha, name: date, widget: datetime }
       - label: Categoría
         name: category
@@ -30,8 +74,8 @@ collections:
           - Programas
           - Publicaciones
           - Capacitación
-      - { label: Imagen destacada, name: image, widget: image, required: false }
-      - { label: Resumen, name: summary, widget: text, required: false }
+      - { label: Imagen destacada, name: image, widget: image, required: false, hint: "Horizontal, idealmente 1600 px de ancho y menos de 500 KB. Si hay menores, solo con autorización de las familias." }
+      - { label: Resumen, name: summary, widget: text, required: false, hint: "Una o dos frases. Se muestra en las tarjetas del blog y en Google." }
       - { label: Contenido, name: body, widget: markdown }
       - label: PDF adjunto (Google Drive)
         name: pdf_url
@@ -48,8 +92,10 @@ collections:
   # una fuente clásica de imágenes rotas. Hereda el global (imagenes/blog)
   # y así las subidas siempre caen donde el sitio las busca.
   - name: episodios
-    label: Hablando con profes (Episodios)
+    label: Hablando con profes (episodios)
     label_singular: Episodio
+    description: "Cada episodio tiene su página en phymac.com/episodios/… Si le subes una guía en PDF, aparece sola en la Biblioteca."
+    preview_path: "episodios/{{fields.slug}}/"
     folder: content/episodios
     create: true
     slug: "{{fields.slug}}"

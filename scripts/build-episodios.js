@@ -72,7 +72,7 @@ function parseEpisodio(filePath, id) {
   const guiaArchivo = data.guia_archivo || '';
   const guia = guiaArchivo
     ? {
-        titulo: data.guia_titulo || 'Guía del episodio',
+        titulo: data.guia_titulo || `Guía: ${data.titulo || 'episodio'}`,
         descripcion: data.guia_descripcion || '',
         portada: data.guia_portada || '',
         archivo: guiaArchivo,

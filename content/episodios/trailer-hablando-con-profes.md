@@ -7,7 +7,7 @@ fecha: 2026-07-09T15:38:00.000-05:00
 estado: publicado
 youtube_id: eRXzo_VgzlU
 invitado: ""
-miniatura: /imagenes/blog/final.jpeg
+miniatura: /imagenes/blog/miniatura_trailer.jpg
 resumen: "Saber de ciencia, pedagogía y de didáctica ya no es suficiente; seamos
   honestos: enseñar ciencia y tecnología hoy es como practicar un deporte de alto
   riesgo. Este es el tráiler de la serie: el primer episodio viene en camino."

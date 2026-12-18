@@ -47,9 +47,9 @@ function generateBlogData(dir) {
     .filter(f => f.endsWith('.md'))
     .sort();
 
-  return files.map((file, index) =>
-    parsePost(path.join(dir, file), index + 1)
-  );
+  return files.map(file => path.join(dir, file))
+    .filter(filePath => matter(fs.readFileSync(filePath, 'utf-8')).data.draft !== true)
+    .map((filePath, index) => parsePost(filePath, index + 1));
 }
 
 /**

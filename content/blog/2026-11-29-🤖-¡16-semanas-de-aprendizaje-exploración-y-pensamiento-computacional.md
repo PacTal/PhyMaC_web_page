@@ -4,9 +4,7 @@ author: Equipo PhyMaC
 date: 2026-11-29T09:52:00.000-05:00
 category: Educación STEM
 image: /imagenes/blog/whatsapp-image-2026-11-28-at-2.37.57-pm-1-.jpeg
-summary: >-
-  
-  Hoy queremos compartir nuestra alegría y gratitud porque hemos finalizado exitosamente un proceso formativo junto a la Fundación CreSiendo, en el que, desde la Fundación PhyMaC, acompañamos durante 16 semanas a niños, niñas y adolescentes en un taller de Pensamiento Computacional y Robótica.
+summary: Durante 16 semanas, PhyMaC acompañó a niños, niñas y adolescentes de la Fundación CreSiendo en un taller de pensamiento computacional y robótica.
 ---
 Hoy queremos compartir nuestra alegría y gratitud porque hemos finalizado exitosamente un proceso formativo junto a la Fundación CreSiendo, en el que, desde la Fundación PhyMaC, acompañamos durante 16 semanas a niños, niñas y adolescentes en un taller de Pensamiento Computacional y Robótica.
 

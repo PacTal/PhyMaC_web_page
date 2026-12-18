@@ -107,7 +107,7 @@ function epEstadoBadge(ep) {
  */
 function epCard(ep) {
   var badge = epEstadoBadge(ep);
-  var href = 'episodio.html?slug=' + encodeURIComponent(ep.slug);
+  var href = '/episodios/' + encodeURIComponent(ep.slug) + '/';
   var thumb = epThumb(ep);
 
   var media = thumb
@@ -131,7 +131,7 @@ function epCard(ep) {
   }).join('');
 
   var guiaChip = (ep.guia && ep.guia.archivo && ep.guia.publica)
-    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-display font-bold" style="background-color:#FFF3E0; color:#FF6D00;">' +
+    ? '<span class="inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-display font-bold" style="background-color:#FFF3E0; color:#C43E00;">' +
         '<svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">' +
         '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line></svg>' +
         'Con guía</span>'
@@ -198,7 +198,7 @@ function epMaterialCard(ep) {
 
   return '' +
   '<article class="bg-white rounded-2xl overflow-hidden flex flex-col scroll-animate transition-all hover:shadow-lg material-card" ' +
-           'style="border:2px solid #E0E0E0;" data-temas="' + epEscape((ep.temas || []).join('|')) + '">' +
+           'id="guia-' + epEscape(ep.slug) + '" style="border:2px solid #E0E0E0;" data-temas="' + epEscape((ep.temas || []).join('|')) + '">' +
     '<div style="position:relative; aspect-ratio:4/3; background:linear-gradient(135deg,#1a1a2e 0%,#2962FF 100%);">' +
       media +
     '</div>' +
@@ -209,10 +209,11 @@ function epMaterialCard(ep) {
       '<h3 class="font-display text-lg font-extrabold mb-2" style="color:#212121;">' + epEscape(guia.titulo) + '</h3>' +
       (guia.descripcion ? '<p class="font-body text-sm mb-4 leading-relaxed flex-1" style="color:#484848;">' + epEscape(guia.descripcion) + '</p>' : '<div class="flex-1"></div>') +
       (temas ? '<div class="flex flex-wrap gap-2 mb-4">' + temas + '</div>' : '') +
+      '<a href="/recursos/' + encodeURIComponent(ep.slug) + '/" class="font-display font-bold underline mb-4" style="color:#0039CB;">Ver ficha de la guía</a>' +
       '<button type="button" class="w-full text-white font-display font-bold py-3 px-6 rounded-xl transition-all flex items-center justify-center gap-2 btn-descargar" ' +
               'data-slug="' + epEscape(ep.slug) + '" ' +
-              'style="background-color:#FF6D00; box-shadow:0 3px 0 #C43E00; border:none; cursor:pointer;" ' +
-              'onmouseover="this.style.backgroundColor=\'#FF9E40\'" onmouseout="this.style.backgroundColor=\'#FF6D00\'">' +
+              'style="background-color:#C43E00; box-shadow:0 3px 0 #8B2800; border:none; cursor:pointer;" ' +
+              'onmouseover="this.style.backgroundColor=\'#A83200\'" onmouseout="this.style.backgroundColor=\'#C43E00\'">' +
         '<svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
           '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" y1="15" x2="12" y2="3"></line>' +
         '</svg>' +

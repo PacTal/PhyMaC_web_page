@@ -3,6 +3,11 @@
   command = "npm install && npm run build"
 
 [[redirects]]
+  from = "/colegios/semilleros-stem/*"
+  to = "/colegios/proyectos-stem/"
+  status = 301
+
+[[redirects]]
   from = "/admin/*"
   to = "/admin/index.html"
   status = 200

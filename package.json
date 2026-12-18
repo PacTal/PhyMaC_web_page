@@ -3,12 +3,16 @@
   "version": "1.0.0",
   "description": "PhyMaC website build tools",
   "scripts": {
-    "build": "npm run build:blog && npm run build:episodios && npm run build:sitemap",
+    "build": "npm run build:blog && npm run build:episodios && npm run build:recursos && npm run build:editorial && npm run build:institutional && npm run build:pages && npm run build:sitemap",
+    "build:institutional": "node scripts/build-institutional.js",
     "build:blog": "node scripts/build-blog.js",
     "build:episodios": "node scripts/build-episodios.js",
+    "build:recursos": "node scripts/build-recursos.js",
+    "build:editorial": "node scripts/build-editorial-pages.js",
     "test": "jest",
     "test:watch": "jest --watch",
-    "build:sitemap": "node scripts/build-sitemap.js"
+    "build:sitemap": "node scripts/build-sitemap.js",
+    "build:pages": "node scripts/build-pages.js"
   },
   "devDependencies": {
     "jest": "^29.7.0"

@@ -4,10 +4,220 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="robots" content="noindex" />
-    <title>PhyMaC Admin</title>
+    <title>Publicar · PhyMaC</title>
+    <link rel="icon" type="image/svg+xml" href="/imagenes/logo.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap" />
+    <link rel="stylesheet" href="/admin/admin.css" />
+    <style>
+      /* Pantalla de entrada propia (antes de cargar Decap) */
+      #phy-landing { position: fixed; inset: 0; z-index: 50; display: grid; grid-template-columns: 1.05fr 1fr; background: #fff; font-family: 'Open Sans', system-ui, sans-serif; color: #212121; }
+      #phy-landing[hidden] { display: none; }
+      .pl-brand { position: relative; overflow: hidden; background: linear-gradient(160deg, #2962ff 0%, #0039cb 100%); color: #fff; padding: clamp(2rem, 5vw, 4.5rem); display: flex; flex-direction: column; justify-content: space-between; }
+      .pl-brand::before { content: ""; position: absolute; inset: 0; background-image: radial-gradient(#ffffff22 1.2px, transparent 1.2px); background-size: 22px 22px; }
+      .pl-brand > * { position: relative; }
+      .pl-logo { display: flex; align-items: center; gap: .75rem; font: 900 1.5rem/1 Montserrat, sans-serif; color: #fff; text-decoration: none; }
+      .pl-logo img { width: 46px; height: 46px; background: #fff; border-radius: 50%; padding: 4px; }
+      .pl-brand h1 { font: 900 clamp(2.2rem, 4.4vw, 3.6rem)/1.05 Montserrat, sans-serif; letter-spacing: -.02em; margin: 0 0 1rem; }
+      .pl-brand p { font-size: 1.1rem; line-height: 1.6; color: #ffffffd9; max-width: 34ch; margin: 0; }
+      .pl-foot { font-size: .9rem; color: #ffffffb3; }
+      .pl-foot em { display: block; font: 800 1.05rem/1.3 Montserrat, sans-serif; font-style: normal; color: #fff; margin-bottom: .35rem; }
+      .pl-main { display: flex; flex-direction: column; justify-content: center; padding: clamp(2rem, 6vw, 5rem); max-width: 560px; }
+      .pl-eyebrow { font: 800 .75rem/1 Montserrat, sans-serif; letter-spacing: .14em; text-transform: uppercase; color: #c43e00; margin-bottom: .9rem; }
+      .pl-main h2 { font: 800 1.75rem/1.2 Montserrat, sans-serif; margin: 0 0 1.5rem; }
+      .pl-steps { list-style: none; padding: 0; margin: 0 0 2rem; counter-reset: s; display: grid; gap: 1rem; }
+      .pl-steps li { counter-increment: s; display: grid; grid-template-columns: 2.2rem 1fr; gap: .9rem; align-items: start; }
+      .pl-steps li::before { content: counter(s); width: 2.2rem; height: 2.2rem; border-radius: 50%; background: #e8eeff; color: #0039cb; font: 800 .95rem/2.2rem Montserrat, sans-serif; text-align: center; }
+      .pl-steps li:last-child::before { background: #ff6d00; color: #fff; }
+      .pl-steps strong { display: block; font-size: 1rem; }
+      .pl-steps span { color: #5f6368; font-size: .93rem; line-height: 1.5; }
+      .pl-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.5rem; }
+      .pl-button { appearance: none; border: 0; cursor: pointer; background: #c43e00; color: #fff; font: 700 1rem/1 Montserrat, sans-serif; padding: 1.05rem 1.8rem; border-radius: 999px; transition: background .2s, transform .2s; }
+      .pl-button:hover { background: #8b2800; transform: translateY(-1px); }
+      .pl-button:focus-visible, .pl-back:focus-visible { outline: 3px solid #2962ff; outline-offset: 3px; }
+      .pl-back { color: #0039cb; font-weight: 600; text-decoration: none; }
+      .pl-back:hover { text-decoration: underline; }
+      .pl-local { margin-top: 1.75rem; background: #fff3e8; color: #8b2800; border-radius: 12px; padding: .9rem 1rem; font-size: .9rem; line-height: 1.5; }
+      @media (max-width: 860px) {
+        #phy-landing { grid-template-columns: 1fr; overflow-y: auto; position: absolute; min-height: 100%; }
+        .pl-brand { gap: 2.5rem; }
+        .pl-foot { display: none; }
+      }
+    </style>
     <script src="https://identity.netlify.com/v1/netlify-identity-widget.js"></script>
   </head>
   <body>
-    <script src="https://unpkg.com/decap-cms@^3.0.0/dist/decap-cms.js"></script>
+    <div id="phy-landing" hidden>
+      <section class="pl-brand">
+        <a class="pl-logo" href="/"><img src="/imagenes/logo.svg" alt="" />PhyMaC</a>
+        <div>
+          <h1>Panel de publicación</h1>
+          <p>Escribe artículos del blog y episodios de Hablando con profes, y revísalos antes de que salgan en phymac.com.</p>
+        </div>
+        <span class="pl-foot"><em>Siempre hay algo por descubrir.</em> Fundación PhyMaC · Solo para el equipo editorial</span>
+      </section>
+      <main class="pl-main">
+        <span class="pl-eyebrow">Cómo funciona</span>
+        <h2>Nada sale en vivo sin que lo revises</h2>
+        <ol class="pl-steps">
+          <li><div><strong>Escribe</strong><span>Un artículo o un episodio, con la vista previa al lado.</span></div></li>
+          <li><div><strong>Guarda como borrador</strong><span>El sitio publicado no cambia.</span></div></li>
+          <li><div><strong>Revisa la vista previa</strong><span>Netlify arma una copia del sitio con tu borrador para que la recorras.</span></div></li>
+          <li><div><strong>Publica</strong><span>Cuando esté listo, un clic y sale en phymac.com.</span></div></li>
+        </ol>
+        <div class="pl-actions">
+          <button type="button" class="pl-button" id="pl-login">Iniciar sesión</button>
+          <a class="pl-back" href="/">← Volver al sitio</a>
+        </div>
+        <p class="pl-local" id="pl-local" hidden><strong>Modo local.</strong> Estás en este computador: "Guardar" escribe directo en los archivos del proyecto y no hay borradores. Nada llega a phymac.com hasta que se suba el proyecto.</p>
+      </main>
+    </div>
+
+    <script>window.CMS_MANUAL_INIT = true;</script>
+    <!-- Versión fijada: el tema de admin.css depende de los nombres internos de Decap. -->
+    <script src="https://unpkg.com/decap-cms@3.19.0/dist/decap-cms.js"></script>
+    <script>
+      /* ------------------------------------------------------------
+       * Entrada: con sesión abierta, directo al panel; si no, la
+       * pantalla de PhyMaC. Los enlaces de invitación y recuperación
+       * de Netlify Identity siguen funcionando (abren su ventana y,
+       * al terminar, entran al panel).
+       * ------------------------------------------------------------ */
+      (function () {
+        var LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+        var landing = document.getElementById('phy-landing');
+        var started = false;
+        var id = window.netlifyIdentity;
+
+        function start() {
+          if (started) return;
+          started = true;
+          landing.hidden = true;
+          CMS.init();
+        }
+        if (LOCAL) document.getElementById('pl-local').hidden = false;
+
+        document.getElementById('pl-login').addEventListener('click', function () {
+          if (LOCAL || !id) return start();
+          id.open('login');
+        });
+
+        if (id && !LOCAL) {
+          id.on('init', function (user) { if (user) start(); else landing.hidden = false; });
+          id.on('login', function () { id.close(); start(); });
+          // Si el widget no responde, que la pantalla no quede en blanco.
+          setTimeout(function () { if (!started) landing.hidden = false; }, 2500);
+        } else {
+          landing.hidden = false;
+        }
+      })();
+
+      /* ------------------------------------------------------------
+       * Clases estables para admin.css: "css-1x2y3z-ListCard" → "dc-ListCard".
+       * ------------------------------------------------------------ */
+      (function () {
+        // La clase de Decap encadena los componentes que la componen
+        // ("css-x-ToolbarButton-button-default-DeleteButton-lightRed"):
+        // cada nombre con mayúscula inicial se vuelve una clase dc-*.
+        var RE = /(?:^|\s)css-[a-z0-9]+-([A-Za-z-]+)/;
+        function tag(el) {
+          if (!el.className || typeof el.className !== 'string') return;
+          var m = el.className.match(RE);
+          if (!m) return;
+          m[1].split('-').forEach(function (part) {
+            if (/^[A-Z]/.test(part) && !el.classList.contains('dc-' + part)) el.classList.add('dc-' + part);
+          });
+        }
+        function scan(root) {
+          if (root.nodeType !== 1) return;
+          tag(root);
+          var all = root.querySelectorAll('[class*="css-"]');
+          for (var i = 0; i < all.length; i++) tag(all[i]);
+        }
+        new MutationObserver(function (list) {
+          for (var i = 0; i < list.length; i++) {
+            var r = list[i];
+            if (r.type === 'attributes') tag(r.target);
+            else for (var j = 0; j < r.addedNodes.length; j++) scan(r.addedNodes[j]);
+          }
+        }).observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['class'] });
+      })();
+
+      /*
+       * Vista previa del editor con el diseño real del sitio
+       * (institutional.css + la misma estructura de scripts/build-editorial-pages.js).
+       * Es solo una aproximación mientras escribes: la versión exacta del
+       * borrador es la "Vista previa" de Netlify que aparece al guardar.
+       */
+      CMS.registerPreviewStyle('/institutional.css');
+      CMS.registerPreviewStyle('https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;600;700&display=swap');
+
+      var MESES = ['enero', 'febrero', 'marzo', 'abril', 'mayo', 'junio', 'julio', 'agosto', 'septiembre', 'octubre', 'noviembre', 'diciembre'];
+      function fecha(v) {
+        if (!v) return '';
+        var d = new Date(v);
+        if (isNaN(d)) return '';
+        return d.getDate() + ' de ' + MESES[d.getMonth()] + ' de ' + d.getFullYear();
+      }
+      var EN_LOCAL = /^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname);
+      function aviso(texto) {
+        if (EN_LOCAL) texto = 'Vista previa aproximada · Modo local: "Guardar" escribe directo en los archivos del proyecto.';
+        return h('div', { style: { background: '#fff3e8', color: '#8b2800', font: '600 13px/1.4 Open Sans, sans-serif', padding: '10px 16px', borderBottom: '1px solid #ffd9bd' } }, texto);
+      }
+
+      var ArticuloPreview = createClass({
+        render: function () {
+          var e = this.props.entry;
+          var g = function (k) { return e.getIn(['data', k]); };
+          var img = g('image') ? this.props.getAsset(g('image')) : null;
+          return h('div', {},
+            aviso('Vista previa aproximada. Al guardar, el borrador NO se publica: queda en "Borradores" hasta que pulses "Publicar".'),
+            h('section', { className: 'article-hero' },
+              h('div', { className: 'wrap' },
+                h('span', { className: 'eyebrow' }, g('category') || 'Blog'),
+                h('h1', {}, g('title') || 'Título del artículo'),
+                g('summary') ? h('p', { className: 'summary' }, g('summary')) : null,
+                h('p', { className: 'byline' }, h('strong', {}, g('author') || 'Equipo PhyMaC'), ' · ', fecha(g('date')))
+              )
+            ),
+            img ? h('div', { className: 'wrap' }, h('figure', { className: 'article-cover' }, h('img', { src: img.toString(), alt: '' }))) : null,
+            h('section', { className: 'prose-section' }, h('div', { className: 'wrap' }, h('article', { className: 'prose' }, this.props.widgetFor('body'))))
+          );
+        }
+      });
+
+      var EpisodioPreview = createClass({
+        render: function () {
+          var e = this.props.entry;
+          var g = function (k) { return e.getIn(['data', k]); };
+          var id = String(g('youtube_id') || '').replace(/^.*(?:v=|youtu\.be\/|embed\/|shorts\/)/, '').replace(/[?&#].*$/, '');
+          var thumb = g('miniatura') ? this.props.getAsset(g('miniatura')) : null;
+          var media = id
+            ? h('div', { className: 'article-cover video' }, h('iframe', { src: 'https://www.youtube-nocookie.com/embed/' + id, title: 'Video', allowFullScreen: true }))
+            : thumb ? h('figure', { className: 'article-cover' }, h('img', { src: thumb.toString(), alt: '' })) : null;
+          var num = Number(g('numero'));
+          return h('div', {},
+            aviso('Vista previa aproximada. El episodio no sale en el sitio hasta que pulses "Publicar".'),
+            h('section', { className: 'article-hero' },
+              h('div', { className: 'wrap' },
+                h('span', { className: 'eyebrow' }, num > 0 ? 'Hablando con profes · Episodio ' + num : 'Hablando con profes · Tráiler'),
+                h('h1', {}, g('titulo') || 'Título del episodio'),
+                g('resumen') ? h('p', { className: 'summary' }, g('resumen')) : null,
+                g('invitado') ? h('p', { className: 'byline' }, 'Con ', h('strong', {}, g('invitado')), ' · ', fecha(g('fecha'))) : null
+              )
+            ),
+            media ? h('div', { className: 'wrap' }, media) : null,
+            h('section', { className: 'prose-section' }, h('div', { className: 'wrap' }, h('article', { className: 'prose' },
+              this.props.widgetFor('contenido'),
+              g('guia_titulo') ? h('div', { className: 'related-box' }, h('span', {}, 'Guía descargable'), h('p', {}, h('strong', {}, g('guia_titulo'))), g('guia_archivo') ? null : h('p', {}, 'Falta subir el PDF: sin archivo no aparece en la Biblioteca.')) : null
+            )))
+          );
+        }
+      });
+
+      CMS.registerPreviewTemplate('blog', ArticuloPreview);
+      CMS.registerPreviewTemplate('episodios', EpisodioPreview);
+    </script>
   </body>
 </html>

@@ -31,13 +31,13 @@ Dos jóvenes de quince años asumieron el rol de monitores, guiando a sus pares 
 
 ## Resultados y proyección
 
-Más allá de la diversión, buscábamos que los niños reconocieran la física detrás del juego: la relación entre la dirección del aire expulsado y el movimiento del cohete. Se observó una comprensión inicial del fenómeno, validando que la construcción de artefactos es una estrategia efectiva para aprender ciencia.
+Más allá de la diversión, buscábamos que los niños reconocieran la física detrás del juego: la relación entre la dirección del aire expulsado y el movimiento del cohete. Durante la jornada observamos preguntas, ajustes de los prototipos y explicaciones iniciales del fenómeno. No aplicamos una medición que permita atribuir cambios de aprendizaje a esta única actividad.
 
 Para continuar el aprendizaje, dejamos planteado el reto llamado **El cohete dirigido**. En casa los niños diseñarán un nuevo cohete, lo dibujarán y explicarán porque llegará más alto.
 
 ## Agradecimientos
 
-Agradecemos a la Fundación CreSiendo por abrirnos sus puertas y confiar en propuestas educativas que fomentan el aprendizaje activo. Fue una jornada de ciencia viva, donde demostramos una vez más que aprender ciencia es explorar, preguntar, crear y compartir.
+Agradecemos a la Fundación CreSiendo por abrirnos sus puertas y confiar en propuestas educativas que fomentan el aprendizaje activo. Fue una jornada de ciencia viva para explorar, preguntar, crear y compartir.
 
 ## ¿Listo para llevar el enfoque Maker a tu comunidad?
 

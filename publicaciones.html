@@ -1,218 +1,48 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Publicaciones de PhyMaC - Libros y artículos sobre educación STEM y metodologías activas.">
-  <title>Publicaciones - PhyMaC</title>
-  
-  <!-- Favicon -->
-  <link rel="icon" type="image/svg+xml" href="imagenes/logo.svg">
-  
-  <!-- Google Fonts: Montserrat (Títulos) + Open Sans (Cuerpo) -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@700;800;900&family=Open+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
-  
-  <!-- TailwindCSS CDN -->
-  <script src="https://cdn.tailwindcss.com"></script>
-  
-  <!-- Tailwind Config PhyMaC -->
-  <script>
-    tailwind.config = {
-      theme: {
-        extend: {
-          colors: {
-            'phymac': {
-              'white': '#F5F5F5',
-              'blue': '#2962FF',
-              'blue-dark': '#0039CB',
-              'blue-light': '#768FFF',
-              'orange': '#FF6D00',
-              'orange-dark': '#C43E00',
-              'orange-light': '#FF9E40',
-              'carbon': '#212121',
-              'carbon-light': '#484848',
-            }
-          },
-          fontFamily: {
-            'display': ['Montserrat', 'system-ui', 'sans-serif'],
-            'body': ['Open Sans', 'system-ui', 'sans-serif'],
-          }
-        }
-      }
-    }
-  </script>
-  
-  <!-- Estilos PhyMaC -->
-  <link rel="stylesheet" href="phymac-styles.css">
-  
-  <!-- Estilos adicionales -->
-  <style>
-    @keyframes fadeIn {
-      from {
-        opacity: 0;
-        transform: translateY(20px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    
-    .animate-fade-in {
-      animation: fadeIn 0.6s ease-out forwards;
-    }
-    
-    .scroll-animate {
-      opacity: 0;
-    }
-
-    /* Patrón de fondo eléctrico */
-    .electric-pattern {
-      background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
-    }
-  </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Publicaciones | Fundación PhyMaC</title>
+<meta name="description" content="Libros del profesor Paco H. Talero L. publicados por la Fundación PhyMaC: La alegoría del mono y El infinito físico de Zenón.">
+<link rel="canonical" href="https://phymac.com/publicaciones.html">
+<meta name="theme-color" content="#2962ff">
+<link rel="icon" type="image/svg+xml" href="/imagenes/logo.svg">
+<meta property="og:type" content="website"><meta property="og:locale" content="es_CO"><meta property="og:site_name" content="Fundación PhyMaC">
+<meta property="og:title" content="Publicaciones | Fundación PhyMaC"><meta property="og:description" content="Libros del profesor Paco H. Talero L. publicados por la Fundación PhyMaC: La alegoría del mono y El infinito físico de Zenón."><meta property="og:url" content="https://phymac.com/publicaciones.html"><meta property="og:image" content="https://phymac.com/imagenes/web/libro-ElMonoCH.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="/institutional.css?v=390a7a05">
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Organization","@id":"https://phymac.com/#org","name":"Fundación PhyMaC","url":"https://phymac.com/","logo":"https://phymac.com/imagenes/logo.svg","email":"funphymac@gmail.com","areaServed":"Bogotá y Sabana de Occidente, Colombia","sameAs":["https://www.instagram.com/fundacion_phymac/","https://www.facebook.com/profile.php?id=61586652184965","https://www.linkedin.com/company/fundacion-phymac/","https://www.tiktok.com/@fundacion_phymac"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Inicio","item":"https://phymac.com/"},{"@type":"ListItem","position":2,"name":"Publicaciones","item":"https://phymac.com/publicaciones.html"}]}]}</script>
 </head>
-<body class="min-h-screen bg-phymac-white font-body text-phymac-carbon">
-  
-  <!-- HEADER CONTAINER (se llena dinámicamente) -->
-  <div id="header-container"></div>
+<body>
+<a class="skip" href="#contenido">Saltar al contenido</a>
+<header class="site-header"><div class="wrap">
+<a class="brand" href="/" aria-label="PhyMaC, inicio"><img src="/imagenes/logo.svg" alt="" width="44" height="44"><span>PhyMaC</span></a>
+<button class="menu-toggle" type="button" aria-expanded="false" aria-controls="menu-principal"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg><span>Menú</span></button>
+<nav class="main-nav" id="menu-principal" aria-label="Navegación principal"><a href="/colegios/">Colegios</a><a href="/consultoria-educativa/">Consultoría</a><a href="/experiencias/">Experiencias</a><a href="/profes.html">Hablando con profes</a><a href="/blog.html">Blog</a><a href="/equipo/">Nosotros</a><a href="/contacto.html">Contacto</a><a class="button" href="/solicitar-propuesta/">Solicitar propuesta</a></nav>
+</div></header>
+<main id="contenido">
+<section class="hero-simple on-blue"><div class="wrap" data-enter><div><ol class="crumbs" aria-label="Ruta de navegación"><li><a href="/">Inicio</a></li><li aria-current="page">Publicaciones</li></ol><span class="eyebrow">Publicaciones</span><h1>Libros para pensar la física</h1><p>Compartimos el conocimiento generado en nuestros laboratorios vivos. Investigaciones, artículos y hallazgos educativos.</p></div></div></section>
+<section><div class="wrap"><div class="split"><div class="split-media" style="background:var(--paper);display:grid;place-items:center;padding:2rem"><img style="width:auto;height:100%;max-height:420px;object-fit:contain;box-shadow:var(--shadow-up);border-radius:6px" src="/imagenes/web/libro-ElMonoCH.jpg?v=418378df" alt="Portada del libro La alegoría del mono" width="600" height="900" loading="lazy" decoding="async"></div><div><span class="eyebrow">Prof. Paco H. Talero L.</span><h2>La alegoría del mono: un curioso modo de escudriñar el movimiento de proyectiles</h2><p>El libro <i>La alegoría del mono: un curioso modo de escudriñar el movimiento de proyectiles</i>, del profesor Paco H. Talero L., presenta un tratamiento alternativo y conceptualmente provocador para entender el movimiento de proyectiles. Con un enfoque inusual, el autor desafía las metodologías tradicionales para centrarse en suscitar reflexiones fundamentalmente conceptuales sobre las ideas físicas subyacentes.</p><p style="margin-top:1.5rem"><a class="link-arrow" href="https://wa.me/573197438210?text=Hola%2C%20quiero%20conversar%20con%20la%20Fundaci%C3%B3n%20PhyMaC%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Consultar disponibilidad</a></p></div></div></div></section>
+<section class="bg-paper"><div class="wrap"><div class="split flip"><div class="split-media" style="background:var(--paper);display:grid;place-items:center;padding:2rem"><img style="width:auto;height:100%;max-height:420px;object-fit:contain;box-shadow:var(--shadow-up);border-radius:6px" src="/imagenes/web/libro-Ch_Libro_Verde.jpg?v=efe70af3" alt="Portada del libro El infinito físico de Zenón" width="600" height="900" loading="lazy" decoding="async"></div><div><span class="eyebrow">Prof. Paco H. Talero L.</span><h2>El infinito físico de Zenón: paradoja y sofisma en tres movimientos insólitos</h2><p>El libro <i>El infinito físico de Zenón: paradoja y sofisma en tres movimientos insólitos</i>, del profesor Paco H. Talero L., es una invitación desde PhyMaC a explorar las paradojas del movimiento asociadas con el infinito según Zenón. A través de rebotes, particiones y desplazamientos matemáticamente infinitos que se revelan finitos en el mundo físico, el autor propone al lector un disonante juego intelectual que lo lleva del infinito matemático al mundo concreto de problemas físicos concretos.</p><p style="margin-top:1.5rem"><a class="link-arrow" href="https://wa.me/573197438210?text=Hola%2C%20quiero%20conversar%20con%20la%20Fundaci%C3%B3n%20PhyMaC%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Consultar disponibilidad</a></p></div></div></div></section>
+<section class="cta bg-blue on-blue"><div class="wrap"><div class="cta-grid"><div><h2>¿Te interesan nuestros libros?</h2><p>Escríbenos para conocer la disponibilidad o para invitar al autor a tu institución.</p></div><div class="actions"><a class="button" href="https://wa.me/573197438210?text=Hola%2C%20quiero%20conversar%20con%20la%20Fundaci%C3%B3n%20PhyMaC%20sobre%20un%20proyecto." target="_blank" rel="noopener noreferrer">Consultar disponibilidad<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a><a class="button ghost" href="/contacto.html">Ir a contacto</a></div></div></div></section>
+</main>
+<footer class="site-footer"><div class="wrap">
+<div class="footer-grid">
+<div><a class="brand" href="/"><img src="/imagenes/logo.svg" alt="" width="44" height="44"><span>PhyMaC</span></a>
+<p class="tagline">Fundación de educación STEM. Siempre hay algo por descubrir: tú pones el ingenio, nosotros, la lúdica y los retos.</p>
+<div class="social"><a href="https://www.instagram.com/fundacion_phymac/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="2" width="20" height="20" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"/></svg></a><a href="https://www.facebook.com/profile.php?id=61586652184965" target="_blank" rel="noopener noreferrer" aria-label="Facebook"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"/></svg></a><a href="https://www.linkedin.com/company/fundacion-phymac/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg></a><a href="https://www.tiktok.com/@fundacion_phymac" target="_blank" rel="noopener noreferrer" aria-label="TikTok"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 12a4 4 0 1 0 4 4V4a5 5 0 0 0 5 5"/></svg></a><a href="https://www.youtube.com/@Fundaci%C3%B3nPhyMaC" target="_blank" rel="noopener noreferrer" aria-label="YouTube"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="4"/><path d="M10 9l5 3-5 3z" fill="currentColor" stroke="none"/></svg></a></div></div>
+<div><h2>Programas</h2><ul><li><a href="/colegios/">Programas para colegios</a></li><li><a href="/colegios/robotica/">Robótica educativa</a></li><li><a href="/colegios/astronomia/">Astronomía escolar</a></li><li><a href="/colegios/proyectos-stem/">Proyectos STEM</a></li><li><a href="/consultoria-educativa/">Consultoría educativa</a></li></ul></div>
+<div><h2>Aprende con nosotros</h2><ul><li><a href="/metodologia/">Metodología</a></li><li><a href="/experiencias/">Experiencias</a></li><li><a href="/profes.html">Hablando con profes</a></li><li><a href="/recursos/">Recursos y guías</a></li><li><a href="/blog.html">Blog</a></li><li><a href="/publicaciones.html">Publicaciones</a></li></ul></div>
+<div><h2>Fundación</h2><ul><li><a href="/equipo/">Nosotros</a></li><li><a href="/servicios.html">Servicios</a></li><li><a href="/contacto.html">Contacto y agenda</a></li><li><a href="/solicitar-propuesta/">Solicitar propuesta</a></li><li><a href="/privacidad.html">Política de privacidad</a></li></ul></div>
+</div>
+<div class="footer-bottom"><span>© 2026 Fundación PhyMaC · Sabana de Occidente, Colombia</span><a href="mailto:funphymac@gmail.com">funphymac@gmail.com</a></div>
+</div></footer>
+<script>(function(){var b=document.querySelector('.menu-toggle'),n=document.getElementById('menu-principal');if(!b||!n)return;function set(o){n.classList.toggle('open',o);document.body.classList.toggle('menu-open',o);b.setAttribute('aria-expanded',String(o));b.querySelector('span').textContent=o?'Cerrar':'Menú'}b.addEventListener('click',function(){set(!n.classList.contains('open'))});n.addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape'&&n.classList.contains('open')){set(false);b.focus()}})})();</script>
+<script src="/config.js"></script>
+<script src="/components/analytics.js"></script>
+<script src="/main.js?v=2350cd30"></script>
 
-  <!-- HERO SECTION -->
-  <section class="relative pt-28 pb-16 md:pt-40 md:pb-24 overflow-hidden bg-phymac-blue text-white text-center">
-    <!-- Patrón de fondo -->
-    <div class="absolute inset-0 electric-pattern"></div>
-    <!-- Gradiente overlay -->
-    <div class="absolute inset-0 bg-gradient-to-b from-phymac-blue/80 via-phymac-blue to-phymac-blue-dark"></div>
-    
-    <div class="max-w-4xl mx-auto px-4 relative z-10 scroll-animate">
-      <h1 class="font-display text-4xl md:text-5xl font-extrabold tracking-tight leading-tight mb-6 text-white">
-        Publicaciones
-      </h1>
-      
-      <p class="mt-4 max-w-2xl mx-auto text-lg md:text-xl text-white/90 leading-relaxed font-body">
-        Compartimos el conocimiento generado en nuestros laboratorios vivos. Investigaciones, artículos y hallazgos educativos.
-      </p>
-    </div>
-  </section>
-
-  <!-- SECCIÓN PUBLICACIONES -->
-  <section class="py-20 bg-phymac-white border-t-4 border-phymac-orange scroll-animate">
-    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-      
-      <div class="text-center mb-12">
-        <h2 class="font-display text-3xl md:text-4xl font-extrabold text-phymac-carbon mb-4">Nuestros Libros</h2>
-        <p class="text-phymac-carbon-light max-w-2xl mx-auto font-body text-lg">
-          Obras que desafían las metodologías tradicionales y proponen enfoques innovadores para la enseñanza de la física y las ciencias.
-        </p>
-      </div>
-
-      <div id="publicaciones-container" class="grid md:grid-cols-2 gap-8">
-        <!-- Las publicaciones se cargarán dinámicamente desde CONFIG -->
-      </div>
-
-      <!-- CTA Final -->
-      <div class="text-center mt-16">
-        <div class="bg-white rounded-2xl p-8 md:p-12 border-2 border-gray-200">
-          <h3 class="font-display text-2xl font-extrabold text-phymac-carbon mb-4">¿Interesado en nuestras publicaciones?</h3>
-          <p class="text-phymac-carbon-light mb-6 max-w-2xl mx-auto font-body">
-            Contáctanos para conocer la disponibilidad y obtener más información sobre nuestros libros.
-          </p>
-          <a 
-            id="publicaciones-cta"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="inline-flex items-center gap-2 bg-phymac-orange hover:bg-phymac-orange-light text-white font-display font-bold px-8 py-4 rounded-full transition-all transform hover:-translate-y-0.5"
-            style="box-shadow: 0 4px 0 #C43E00;"
-          >
-            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-              <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
-            </svg>
-            Consultar disponibilidad
-          </a>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- FOOTER CONTAINER (se llena dinámicamente) -->
-  <div id="footer-container"></div>
-
-  <!-- Scripts -->
-  <script src="config.js"></script>
-  <script src="components/analytics.js"></script>
-  <script src="components/header.js"></script>
-  <script src="components/footer.js"></script>
-  <script src="main.js"></script>
-  
-  <!-- Script para cargar publicaciones dinámicamente -->
-  <script>
-    document.addEventListener('DOMContentLoaded', function() {
-      // Verificar que CONFIG esté disponible
-      if (typeof CONFIG === 'undefined') {
-        console.error('CONFIG no está definido');
-        return;
-      }
-
-      // Cargar publicaciones desde CONFIG
-      if (CONFIG.publicaciones && Array.isArray(CONFIG.publicaciones)) {
-        const publicacionesContainer = document.getElementById('publicaciones-container');
-        if (publicacionesContainer) {
-          publicacionesContainer.innerHTML = CONFIG.publicaciones.map(publicacion => {
-            const whatsappUrl = `https://wa.me/${CONFIG.contact.whatsapp.number}?text=${encodeURIComponent(`Me interesa consultar sobre el libro: ${publicacion.title}`)}`;
-            // Asegurar que la ruta de la imagen sea correcta
-            let imagePath = publicacion.image;
-            if (!imagePath.startsWith('http') && !imagePath.startsWith('/') && !imagePath.startsWith('./')) {
-              imagePath = './' + imagePath;
-            }
-            
-            return `
-              <div class="bg-white rounded-2xl border-2 border-gray-200 hover:border-phymac-blue hover:shadow-lg transition-all overflow-hidden flex flex-col h-full scroll-animate">
-                <div class="h-64 w-full bg-phymac-white relative flex items-center justify-center p-4">
-                  <img 
-                    src="${imagePath}" 
-                    alt="Portada ${publicacion.title}" 
-                    class="max-w-full max-h-full object-contain"
-                  />
-                </div>
-                <div class="p-8 flex-1 flex flex-col border-t-4 border-phymac-orange">
-                  <h3 class="font-display text-xl font-extrabold text-phymac-carbon mt-2 mb-3">${publicacion.title}</h3>
-                  <p class="text-sm text-phymac-carbon-light mb-3 font-body">Por ${publicacion.author}</p>
-                  <div class="text-phymac-carbon-light mb-6 text-sm leading-relaxed flex-1 font-body">
-                    ${publicacion.description}
-                  </div>
-                  <a 
-                    href="${whatsappUrl}" 
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    class="inline-flex items-center text-phymac-blue font-display font-bold text-sm hover:text-phymac-orange transition mt-auto"
-                  >
-                    Consultar disponibilidad
-                    <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="ml-1">
-                      <polyline points="9 18 15 12 9 6"></polyline>
-                    </svg>
-                  </a>
-                </div>
-              </div>
-            `;
-          }).join('');
-          
-          // Inicializar animaciones
-          if (typeof initScrollAnimations === 'function') {
-            initScrollAnimations();
-          }
-        }
-      }
-
-      // Configurar CTA de WhatsApp
-      if (CONFIG.contact && CONFIG.contact.whatsapp) {
-        const whatsappUrl = `https://wa.me/${CONFIG.contact.whatsapp.number}?text=${encodeURIComponent('Me interesa conocer más sobre las publicaciones de PhyMaC')}`;
-        const publicacionesCta = document.getElementById('publicaciones-cta');
-        if (publicacionesCta) publicacionesCta.href = whatsappUrl;
-      }
-    });
-  </script>
 </body>
 </html>

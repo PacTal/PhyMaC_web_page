@@ -101,142 +101,44 @@ function createLeadForm(opts) {
   var o = opts || {};
   var id = o.id || 'lead-form';
   var recordado = leadRecordado();
-
-  var privacidadUrl = 'privacidad.html';
+  var privacidadUrl = '/privacidad.html';
   var consentLabel = 'Autorizo el tratamiento de mis datos personales conforme a la';
   var consentLinkText = 'política de privacidad';
   if (typeof CONFIG !== 'undefined' && CONFIG.legal) {
-    privacidadUrl = CONFIG.legal.privacidadUrl || privacidadUrl;
+    privacidadUrl = '/' + String(CONFIG.legal.privacidadUrl || privacidadUrl).replace(/^\//, '');
     consentLabel = CONFIG.legal.consentLabel || consentLabel;
     consentLinkText = CONFIG.legal.consentLinkText || consentLinkText;
   }
-
-  var inputStyle = 'border: 2px solid #E0E0E0; background-color: #F5F5F5;';
-  var focusOn = "this.style.borderColor='#2962FF'; this.style.boxShadow='0 0 0 3px rgba(41, 98, 255, 0.15)'";
-  var focusOff = "this.style.borderColor='#E0E0E0'; this.style.boxShadow='none'";
-
+  function campo(name, label, input, req, full) {
+    return '<div class="field' + (full ? ' full' : '') + '"><label for="' + id + '-' + name + '">' + label +
+      (req ? ' <span class="req" aria-hidden="true">*</span>' : ' <span class="help">(opcional)</span>') + '</label>' + input + '</div>';
+  }
   var portada = o.guiaPortada
-    ? '<div class="md:w-2/5 flex-shrink-0">' +
-        '<img src="' + leadEscape(o.guiaPortada) + '" alt="Portada de ' + leadEscape(o.guiaTitulo) + '" ' +
-             'class="w-full h-48 md:h-full object-cover" onerror="this.parentNode.style.display=\'none\'">' +
-      '</div>'
+    ? '<div class="lead-cover"><img src="' + leadEscape(o.guiaPortada) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>'
     : '';
-
   return '' +
-  '<section class="rounded-2xl overflow-hidden" style="background-color: white; border: 2px solid #E0E0E0;" aria-labelledby="' + id + '-titulo">' +
-    '<div class="md:flex">' +
-      portada +
-      '<div class="' + (portada ? 'md:w-3/5' : 'w-full') + ' p-6 md:p-8">' +
-
-        '<span class="inline-block px-3 py-1 rounded-full text-xs font-display font-bold mb-3" ' +
-              'style="background-color: #FFF3E0; color: #FF6D00;">Material descargable</span>' +
-
-        '<h2 id="' + id + '-titulo" class="font-display text-2xl font-extrabold mb-2" style="color: #212121;">' +
-          leadEscape(o.guiaTitulo || 'Descarga la guía de este episodio') +
-        '</h2>' +
-
-        (o.guiaDescripcion
-          ? '<p class="font-body mb-6" style="color: #484848;">' + leadEscape(o.guiaDescripcion) + '</p>'
-          : '<p class="font-body mb-6" style="color: #484848;">Déjanos tus datos y te damos acceso inmediato al material.</p>') +
-
-        '<form id="' + id + '-form" class="space-y-4" novalidate>' +
-
-          '<div>' +
-            '<label for="' + id + '-nombre" class="block text-sm font-semibold mb-1 font-body" style="color: #212121;">' +
-              'Tu nombre <span style="color: #C43E00;" aria-hidden="true">*</span>' +
-            '</label>' +
-            '<input type="text" id="' + id + '-nombre" name="nombre" required autocomplete="name" ' +
-                   'value="' + leadEscape(recordado.nombre || '') + '" ' +
-                   'class="w-full px-4 py-3 rounded-xl outline-none transition font-body" ' +
-                   'style="' + inputStyle + '" onfocus="' + focusOn + '" onblur="' + focusOff + '" ' +
-                   'placeholder="Ej. Juan Pérez">' +
-          '</div>' +
-
-          '<div>' +
-            '<label for="' + id + '-email" class="block text-sm font-semibold mb-1 font-body" style="color: #212121;">' +
-              'Correo electrónico <span style="color: #C43E00;" aria-hidden="true">*</span>' +
-            '</label>' +
-            '<input type="email" id="' + id + '-email" name="email" required autocomplete="email" ' +
-                   'value="' + leadEscape(recordado.email || '') + '" ' +
-                   'class="w-full px-4 py-3 rounded-xl outline-none transition font-body" ' +
-                   'style="' + inputStyle + '" onfocus="' + focusOn + '" onblur="' + focusOff + '" ' +
-                   'placeholder="ejemplo@correo.com">' +
-          '</div>' +
-
-          '<div>' +
-            '<label for="' + id + '-rol" class="block text-sm font-semibold mb-1 font-body" style="color: #212121;">' +
-              '¿Cuál es tu rol? <span style="color: #C43E00;" aria-hidden="true">*</span>' +
-            '</label>' +
-            '<select id="' + id + '-rol" name="rol" required ' +
-                    'class="w-full px-4 py-3 rounded-xl outline-none transition font-body" ' +
-                    'style="' + inputStyle + '" onfocus="' + focusOn + '" onblur="' + focusOff + '">' +
-              '<option value="">Selecciona una opción</option>' +
-              LEAD_ROLES.map(function (r) {
-                var sel = recordado.rol === r.value ? ' selected' : '';
-                return '<option value="' + r.value + '"' + sel + '>' + r.label + '</option>';
-              }).join('') +
-            '</select>' +
-          '</div>' +
-
-          '<div>' +
-            '<label for="' + id + '-institucion" class="block text-sm font-semibold mb-1 font-body" style="color: #212121;">' +
-              'Institución <span style="color: #757575; font-weight: 400;">(opcional)</span>' +
-            '</label>' +
-            '<input type="text" id="' + id + '-institucion" name="institucion" autocomplete="organization" ' +
-                   'value="' + leadEscape(recordado.institucion || '') + '" ' +
-                   'class="w-full px-4 py-3 rounded-xl outline-none transition font-body" ' +
-                   'style="' + inputStyle + '" onfocus="' + focusOn + '" onblur="' + focusOff + '" ' +
-                   'placeholder="Ej. Colegio San José">' +
-          '</div>' +
-
-          '<div class="flex items-start gap-3 pt-1">' +
-            '<input type="checkbox" id="' + id + '-consent" name="consentimiento" value="si" required ' +
-                   'class="mt-1 flex-shrink-0" style="width: 18px; height: 18px; accent-color: #2962FF; cursor: pointer;">' +
-            '<label for="' + id + '-consent" class="text-sm font-body" style="color: #484848; cursor: pointer;">' +
-              leadEscape(consentLabel) + ' ' +
-              '<a href="' + leadEscape(privacidadUrl) + '" target="_blank" rel="noopener noreferrer" ' +
-                 'style="color: #2962FF; text-decoration: underline;">' + leadEscape(consentLinkText) + '</a>. ' +
-              '<span style="color: #C43E00;" aria-hidden="true">*</span>' +
-            '</label>' +
-          '</div>' +
-
-          '<p id="' + id + '-error" role="alert" aria-live="assertive" class="text-sm font-body hidden" ' +
-             'style="color: #C43E00; background-color: #FFEBEE; border: 1px solid #FFCDD2; border-radius: 10px; padding: 10px 14px;"></p>' +
-
-          '<button type="submit" id="' + id + '-submit" ' +
-                  'class="w-full text-white font-display font-bold py-4 px-8 rounded-xl transition-all transform hover:-translate-y-0.5 flex items-center justify-center gap-2" ' +
-                  'style="background-color: #FF6D00; box-shadow: 0 4px 0 #C43E00;" ' +
-                  'onmouseover="this.style.backgroundColor=\'#FF9E40\'" onmouseout="this.style.backgroundColor=\'#FF6D00\'">' +
-            '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>' +
-              '<polyline points="7 10 12 15 17 10"></polyline>' +
-              '<line x1="12" y1="15" x2="12" y2="3"></line>' +
-            '</svg>' +
-            'Quiero la guía' +
-          '</button>' +
-
-          '<p class="text-xs font-body text-center" style="color: #9E9E9E;">' +
-            'Usamos tus datos solo para enviarte material educativo. Puedes pedir su eliminación cuando quieras.' +
-          '</p>' +
-
-        '</form>' +
-
-        '<div id="' + id + '-exito" class="hidden" tabindex="-1">' +
-          '<div class="p-5 rounded-xl mb-5" style="background-color: #E8F5E9; border: 2px solid #A5D6A7;">' +
-            '<p class="font-display font-bold mb-1" style="color: #1B5E20;">¡Listo! Tu material está abajo.</p>' +
-            '<p class="text-sm font-body" style="color: #2E7D32;">Gracias por dejarnos tus datos. Descárgalo cuando quieras.</p>' +
-          '</div>' +
-          '<a id="' + id + '-descarga" href="#" target="_blank" rel="noopener noreferrer" ' +
-             'class="w-full text-white font-display font-bold py-4 px-8 rounded-xl transition-all flex items-center justify-center gap-2" ' +
-             'style="background-color: #2962FF; box-shadow: 0 4px 0 #0039CB; text-decoration: none;">' +
-            '<svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">' +
-              '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>' +
-              '<polyline points="14 2 14 8 20 8"></polyline>' +
-            '</svg>' +
-            'Descargar el material' +
-          '</a>' +
-        '</div>' +
-
+  '<section class="lead-box" aria-labelledby="' + id + '-titulo">' + portada +
+    '<div class="lead-body">' +
+      '<span class="eyebrow">Material descargable · gratis</span>' +
+      '<h2 id="' + id + '-titulo">' + leadEscape(o.guiaTitulo || 'Descarga la guía de este episodio') + '</h2>' +
+      '<p class="lead-desc">' + leadEscape(o.guiaDescripcion || 'Déjanos tus datos y te damos acceso inmediato al material.') + '</p>' +
+      '<form id="' + id + '-form" class="lead-form" novalidate>' +
+        campo('nombre', 'Tu nombre', '<input type="text" id="' + id + '-nombre" name="nombre" required autocomplete="name" value="' + leadEscape(recordado.nombre || '') + '">', true) +
+        campo('email', 'Correo electrónico', '<input type="email" id="' + id + '-email" name="email" required autocomplete="email" value="' + leadEscape(recordado.email || '') + '">', true) +
+        campo('rol', '¿Cuál es tu rol?', '<select id="' + id + '-rol" name="rol" required><option value="">Selecciona una opción</option>' +
+          LEAD_ROLES.map(function (r) {
+            return '<option value="' + r.value + '"' + (recordado.rol === r.value ? ' selected' : '') + '>' + r.label + '</option>';
+          }).join('') + '</select>', true) +
+        campo('institucion', 'Institución', '<input type="text" id="' + id + '-institucion" name="institucion" autocomplete="organization" value="' + leadEscape(recordado.institucion || '') + '" placeholder="Ej. Colegio San José">', false) +
+        '<label class="consent"><input type="checkbox" id="' + id + '-consent" name="consentimiento" value="si" required>' +
+          '<span>' + leadEscape(consentLabel) + ' <a href="' + leadEscape(privacidadUrl) + '" target="_blank" rel="noopener noreferrer">' + leadEscape(consentLinkText) + '</a>. <span class="req" aria-hidden="true">*</span></span></label>' +
+        '<p id="' + id + '-error" role="alert" aria-live="assertive" class="status err hidden"></p>' +
+        '<button type="submit" id="' + id + '-submit" class="button">Quiero la guía</button>' +
+        '<p class="help full" style="text-align:center">Usamos tus datos solo para enviarte material educativo. Puedes pedir su eliminación cuando quieras.</p>' +
+      '</form>' +
+      '<div id="' + id + '-exito" class="hidden" tabindex="-1">' +
+        '<p class="status ok"><strong>¡Listo! Tu material está abajo.</strong><br>Gracias por dejarnos tus datos. Descárgalo cuando quieras.</p>' +
+        '<p style="margin-top:1rem"><a id="' + id + '-descarga" class="button" href="#" target="_blank" rel="noopener noreferrer">Descargar el material</a></p>' +
       '</div>' +
     '</div>' +
   '</section>';

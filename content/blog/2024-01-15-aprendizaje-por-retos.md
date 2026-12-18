@@ -3,15 +3,13 @@ title: Aprendizaje por Retos
 subtitle: La Metodología que Transforma la Educación STEM
 author: Equipo PhyMaC
 date: 2026-04-20T17:00:00.000-05:00
-summary: Descubre cómo el aprendizaje por retos revoluciona la enseñanza de
-  ciencias, tecnología, ingeniería y matemáticas. Una metodología práctica que
-  conecta teoría con realidad.
+summary: Conoce el ciclo de tres fases que usa PhyMaC para plantear retos STEM, construir artefactos y conversar sobre lo aprendido.
 slug: aprendizaje-por-retos-metodologia-stem
 category: Metodología
 image: /imagenes/blog/whatsapp-image-2025-12-10-at-8.50.48-pm.jpeg
 ---
 
-El aprendizaje por retos es una metodología educativa que ha demostrado ser altamente efectiva en la enseñanza de STEM (Ciencia, Tecnología, Ingeniería y Matemáticas). En PhyMaC, hemos implementado esta metodología con resultados extraordinarios.
+En PhyMaC usamos el aprendizaje por retos para conectar preguntas de ciencia, tecnología, ingeniería y matemáticas con experiencias prácticas. Cada actividad necesita objetivos, acompañamiento y una forma de revisar lo que ocurrió.
 
 ## ¿Qué es el Aprendizaje por Retos?
 
@@ -23,4 +21,4 @@ Es un enfoque pedagógico donde los estudiantes aprenden resolviendo problemas r
 - **Lo que necesito:** Identificar los conocimientos y recursos necesarios
 - **Lo que aplico:** Poner en práctica los conocimientos adquiridos
 
-Este ciclo asegura un aprendizaje práctico y significativo en cualquier nivel educativo, desde primaria hasta educación superior.
+Este ciclo organiza una experiencia práctica. Su alcance y la evaluación del aprendizaje deben ajustarse al grupo y al contexto.

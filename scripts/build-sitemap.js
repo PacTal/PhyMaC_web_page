@@ -12,6 +12,19 @@ const OUTPUT_FILE = path.join(RAIZ, 'sitemap.xml');
 // la prioridad sí les sugiere qué mirar primero.
 const PAGINAS = [
   { archivo: 'index.html',         url: '',                    priority: '1.0', changefreq: 'weekly' },
+  { archivo: 'colegios/index.html', url: 'colegios/', priority: '0.9', changefreq: 'monthly' },
+  { archivo: 'colegios/robotica/index.html', url: 'colegios/robotica/', priority: '0.8', changefreq: 'monthly' },
+  { archivo: 'colegios/astronomia/index.html', url: 'colegios/astronomia/', priority: '0.8', changefreq: 'monthly' },
+  { archivo: 'colegios/proyectos-stem/index.html', url: 'colegios/proyectos-stem/', priority: '0.8', changefreq: 'monthly' },
+  { archivo: 'consultoria-educativa/index.html', url: 'consultoria-educativa/', priority: '0.9', changefreq: 'monthly' },
+  { archivo: 'consultoria-educativa/curriculo/index.html', url: 'consultoria-educativa/curriculo/', priority: '0.8', changefreq: 'monthly' },
+  { archivo: 'consultoria-educativa/formacion-docente/index.html', url: 'consultoria-educativa/formacion-docente/', priority: '0.8', changefreq: 'monthly' },
+  { archivo: 'consultoria-educativa/evaluacion/index.html', url: 'consultoria-educativa/evaluacion/', priority: '0.8', changefreq: 'monthly' },
+  { archivo: 'experiencias/index.html', url: 'experiencias/', priority: '0.8', changefreq: 'monthly' },
+  { archivo: 'metodologia/index.html', url: 'metodologia/', priority: '0.7', changefreq: 'monthly' },
+  { archivo: 'recursos/index.html', url: 'recursos/', priority: '0.7', changefreq: 'monthly' },
+  { archivo: 'equipo/index.html', url: 'equipo/', priority: '0.6', changefreq: 'monthly' },
+  { archivo: 'solicitar-propuesta/index.html', url: 'solicitar-propuesta/', priority: '0.6', changefreq: 'monthly' },
   { archivo: 'servicios.html',     url: 'servicios.html',      priority: '0.9', changefreq: 'monthly' },
   { archivo: 'profes.html',        url: 'profes.html',         priority: '0.9', changefreq: 'weekly' },
   { archivo: 'biblioteca.html',    url: 'biblioteca.html',     priority: '0.8', changefreq: 'weekly' },
@@ -81,8 +94,11 @@ function construirUrls({ baseUrl, posts = [], episodios = [], raiz = RAIZ }) {
 
   posts.forEach(post => {
     if (!post.slug) return;
+    const staticPath = path.join(raiz, 'articulos', post.slug, 'index.html');
     urls.push({
-      loc: base + '/post.html?slug=' + encodeURIComponent(post.slug),
+      loc: fs.existsSync(staticPath)
+        ? base + '/articulos/' + encodeURIComponent(post.slug) + '/'
+        : base + '/post.html?slug=' + encodeURIComponent(post.slug),
       lastmod: post.date || '',
       changefreq: 'yearly',
       priority: '0.6'
@@ -91,11 +107,26 @@ function construirUrls({ baseUrl, posts = [], episodios = [], raiz = RAIZ }) {
 
   episodios.forEach(ep => {
     if (!ep.slug) return;
+    const staticPath = path.join(raiz, 'episodios', ep.slug, 'index.html');
     urls.push({
-      loc: base + '/episodio.html?slug=' + encodeURIComponent(ep.slug),
+      loc: fs.existsSync(staticPath)
+        ? base + '/episodios/' + encodeURIComponent(ep.slug) + '/'
+        : base + '/episodio.html?slug=' + encodeURIComponent(ep.slug),
       lastmod: ep.fecha || '',
       changefreq: 'monthly',
       priority: '0.7'
+    });
+  });
+
+  episodios.forEach(ep => {
+    if (!ep.guia || !ep.guia.archivo || !ep.guia.publica) return;
+    const relative = 'recursos/' + ep.slug + '/index.html';
+    if (!fs.existsSync(path.join(raiz, relative))) return;
+    urls.push({
+      loc: base + '/recursos/' + encodeURIComponent(ep.slug) + '/',
+      lastmod: fechaArchivo(path.join(raiz, relative)),
+      changefreq: 'monthly',
+      priority: '0.6'
     });
   });
 

@@ -60,17 +60,20 @@ const CONFIG = {
   // ----------------------------------------------------------------------
   // MENÚ DE NAVEGACIÓN
   // ----------------------------------------------------------------------
-  // Solo secciones que son páginas propias. "Inicio" lo cubre el logo y
-  // "El método" es un ancla dentro del home, no un destino. Biblioteca se
-  // alcanza desde Hablando con profes y desde el footer.
+  // Las secciones originales conviven con las nuevas rutas institucionales.
+  // Rutas absolutas: lo lee scripts/lib/layout.js para todas las
+  // páginas del sitio.
   menu: {
     items: [
-      { text: "Servicios", href: "servicios.html" },
-      { text: "Hablando con profes", href: "profes.html" },
-      { text: "Blog", href: "blog.html" },
-      { text: "Publicaciones", href: "publicaciones.html" },
-      { text: "Contacto", href: "contacto.html" }
-    ]
+      { text: "Colegios", href: "/colegios/" },
+      { text: "Consultoría", href: "/consultoria-educativa/" },
+      { text: "Experiencias", href: "/experiencias/" },
+      { text: "Hablando con profes", href: "/profes.html" },
+      { text: "Blog", href: "/blog.html" },
+      { text: "Nosotros", href: "/equipo/" },
+      { text: "Contacto", href: "/contacto.html" }
+    ],
+    cta: "Solicitar propuesta"
   },
 
   // ----------------------------------------------------------------------
@@ -165,7 +168,7 @@ const CONFIG = {
     },
     metodo: {
       title: "Aprendizaje por retos",
-      description: "Descubre la ciencia construyendo artefactos para resolver problemas. Nuestro ciclo STEM de tres fases —lo que haré, lo que necesito y lo que aplico— asegura un aprendizaje práctico en cualquier nivel educativo."
+      description: "Descubre la ciencia construyendo artefactos para resolver problemas. Nuestro ciclo STEM de tres fases —lo que haré, lo que necesito y lo que aplico— organiza experiencias prácticas adaptadas a cada grupo."
     },
     publicaciones: {
       title: "Publicaciones",
@@ -202,25 +205,29 @@ const CONFIG = {
     {
       id: 1,
       title: "Talleres para Estudiantes",
-      description: "Programas educativos prácticos donde los estudiantes aprenden ciencia construyendo artefactos y resolviendo retos reales.",
+      description: "Experiencias prácticas de ciencia y tecnología basadas en retos, construidas con cada institución.",
+      href: "/colegios/",
       icon: "users"
     },
     {
       id: 2,
       title: "Capacitación Docente",
-      description: "Formación en metodologías activas, diseño de laboratorios low-cost y estrategias de enseñanza experimental.",
+      description: "Espacios de trabajo sobre metodologías activas y estrategias de enseñanza experimental ajustados al equipo docente.",
+      href: "/consultoria-educativa/formacion-docente/",
       icon: "wrench"
     },
     {
       id: 3,
       title: "Programas para Adultos Mayores",
-      description: "Gimnasia cerebral STEM a través de proyectos maker que promueven la plasticidad cerebral y el aprendizaje continuo.",
+      description: "Actividades STEM para personas mayores mediante retos prácticos y aprendizaje compartido. Alcance sujeto a conversación.",
+      href: "/contacto.html",
       icon: "brain"
     },
     {
       id: 4,
       title: "Consultoría Educativa",
-      description: "Asesoría en diseño curricular, implementación de laboratorios y desarrollo de programas STEM personalizados.",
+      description: "Acompañamiento en diseño curricular, formación docente y evaluación de iniciativas educativas según el contexto.",
+      href: "/consultoria-educativa/",
       icon: "layers"
     }
   ]
